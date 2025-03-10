@@ -3,7 +3,7 @@
 
 Este proyecto implementa un sistema de visión artificial para la detección de defectos en tablas de madera y la generación de figuras geométricas óptimas para la fabricación de juguetes.
 
-##Características
+## Características
 
 - Detección y etiquetado de nudos y grietas en tablas de madera.
 
