@@ -26,13 +26,9 @@ Este proyecto implementa un sistema de visión artificial para la detección de 
 ## Instalación
 
 1. Clonar el repositorio:
-  '''
-  git clone https://github.com/tu_usuario/tu_repositorio.git
-  '''
+  'git clone https://github.com/tu_usuario/tu_repositorio.git'
 2. Instalar dependencias:
-   '''
-   pip install -r requirements.txt
-   '''
+   'pip install -r requirements.txt'
 3. Compilar e integrar con Java según las intrucciones en la documentación
 
 ## Uso
