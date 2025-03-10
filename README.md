@@ -26,10 +26,13 @@ Este proyecto implementa un sistema de visión artificial para la detección de 
 ## Instalación
 
 1. Clonar el repositorio:
-'''python
-git clone https://github.com/PaulaPenaGonzalez/AIVA_2025_Madera.git'''
+```
+git clone https://github.com/PaulaPenaGonzalez/AIVA_2025_Madera.git
+```
 2. Instalar dependencias:
-   'pip install -r requirements.txt'
+```
+pip install -r requirements.txt'
+```
 3. Compilar e integrar con Java según las intrucciones en la documentación
 
 ## Uso
