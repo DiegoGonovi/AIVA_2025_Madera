@@ -1,4 +1,5 @@
-# Proyecto de Detección de Defectos en Madera
+# Proyecto de Detección de Defectos en Madera 🪵
+
 ## Descripción
 
 Este proyecto implementa un sistema de visión artificial para la detección de defectos en tablas de madera y la generación de figuras geométricas óptimas para la fabricación de juguetes.
