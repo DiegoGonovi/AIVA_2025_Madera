@@ -1,5 +1,5 @@
 from unittest import TestCase
-from mockup_sistema import preprocesar_imagen, detectar_defectos, generar_figuras
+from src.mockup_sistema import preprocesar_imagen, detectar_defectos, generar_figuras
 import numpy as np
 import cv2
 
