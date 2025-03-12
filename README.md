@@ -47,7 +47,8 @@ Si deseas contribuir, por favor abre un issue o realiza un pull request con mejo
 
 ## Licencia
 
-Este software es propiedad de **VisionDevelopers S.L**.  
+Este software es propiedad de **VisionDevelopers S.L**. 
+
 Se concede al cliente una **licencia de uso no exclusiva**, sin derecho a redistribuirlo, sublicenciarlo o modificarlo sin autorización previa.  
 
 Ver el archivo [`LICENSE`](LICENSE) para más detalles.
