@@ -16,7 +16,7 @@ def preprocesar_imagen(imagen: np.ndarray) -> np.ndarray:
 
 # --- MÓDULO 2: DETECCIÓN DE DEFECTOS ---
 def detectar_defectos(imagen: np.ndarray) -> List[dict]:
-    """Detecta nudos y grietas en la imagen de la tabla de madera."""
+    """Detecta nudos y grietas en la imagen de la tabla de madera y clasifica los defectos."""
     _, binarizada = cv2.threshold(imagen, 127, 255, cv2.THRESH_BINARY_INV)
     contornos, _ = cv2.findContours(binarizada, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     
@@ -25,7 +25,17 @@ def detectar_defectos(imagen: np.ndarray) -> List[dict]:
         x, y, w, h = cv2.boundingRect(c)
         area = w * h
         if area > 500:  # Umbral para considerar un defecto
-            defectos.append({"x": x, "y": y, "ancho": w, "alto": h}) # Posibilidad de devolver las esquinas del bbox
+            # Clasificación básica por tamaño (esto puede mejorarse con IA)
+            tipo = "nudo" if area < 2000 else "grieta"
+            defectos.append({
+                "tipo": tipo,
+                "esquinas": {
+                    "superior_izquierda": (x, y),
+                    "superior_derecha": (x + w, y),
+                    "inferior_izquierda": (x, y + h),
+                    "inferior_derecha": (x + w, y + h)
+                }
+            })
     
     return defectos
 
