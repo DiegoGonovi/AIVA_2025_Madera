@@ -1,6 +1,6 @@
 from unittest import TestCase
 from fastapi.testclient import TestClient
-from mockup_sistema import app
+from src.mockup_sistema import app
 
 client = TestClient(app)
 
