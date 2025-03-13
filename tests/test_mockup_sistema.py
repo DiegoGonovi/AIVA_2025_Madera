@@ -1,3 +1,5 @@
+## Tests for the system mockup
+
 from unittest import TestCase
 from src.mockup_sistema import preprocesar_imagen, detectar_defectos, generar_figuras
 import numpy as np
