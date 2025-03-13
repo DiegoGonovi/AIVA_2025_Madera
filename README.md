@@ -38,9 +38,9 @@ pip install -r requirements.txt'
 
 ## Uso
 Ejecutar la detección sobre una imagen de prueba:
-'''
+```
 python main.py --image path_a_imagen
-'''
+```
 
 ## Contribución
 Si deseas contribuir, por favor abre un issue o realiza un pull request con mejoras al código.
