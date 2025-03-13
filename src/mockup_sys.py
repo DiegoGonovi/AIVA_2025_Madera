@@ -1,4 +1,4 @@
-# mockup_sys.py - Código del mockup para detección de defectos en madera
+## mockup_sys.py - Código del mockup para detección de defectos en madera
 
 import cv2
 import numpy as np
