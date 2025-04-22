@@ -4,6 +4,25 @@
 
 Este proyecto implementa un sistema de visión artificial para la detección de defectos en tablas de madera y la generación de figuras geométricas óptimas para la fabricación de juguetes.
 
+## Estructura
+
+AIVA_2025_Madera/
+├─ src/
+│  ├─ v1/
+|  |  ├─
+|  ├─ v2/
+|  |  ├─
+├─ tests/
+│  ├─ __init__.py
+│  ├─ test_image_processor.py
+│  ├─ test_defect_detector.py
+│  ├─ test_shape_generator.py
+│  ├─ test_analyzer.py
+├─ .github/
+│  ├─ workflows/
+│  │  ├─ python-test.yml
+├─ requirements.txt
+
 ## Características
 
 - Detección y etiquetado de nudos y grietas en tablas de madera.
