@@ -7,20 +7,8 @@ Este proyecto implementa un sistema de visión artificial para la detección de 
 ## 📂 Estructura del Repositorio
 ```
 AIVA_2025_Madera/
-├─ src/
-│  ├─ v1/
-|  |  ├─
-|  ├─ v2/
-|  |  ├─
-├─ tests/
-│  ├─ __init__.py
-│  ├─ test_image_processor.py
-│  ├─ test_defect_detector.py
-│  ├─ test_shape_generator.py
-│  ├─ test_analyzer.py
-├─ .github/
-│  ├─ workflows/
-│  │  ├─ python-test.yml
+├─ v1/
+├─ v2/
 ├─ requirements.txt
 ```
 
