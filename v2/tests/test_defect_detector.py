@@ -42,7 +42,8 @@ class TestDefectDetector(TestCase):
         self.assertEqual(len(defects), 1)
         self.assertEqual(defects[0]['Defecto'], 'nudo')
         self.assertEqual(detector.occupancy_map.shape, (100, 100))
-    
+        
+    @patch('src.mockup_sys.YOLO')
     def test_high_confidence_detection(self, mock_yolo):
         """
         Prueba detección con alto umbral de confianza.
