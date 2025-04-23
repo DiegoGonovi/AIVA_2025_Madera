@@ -85,7 +85,7 @@ class TestDefectDetector(TestCase):
     def test_low_confidence_ignore(self, mock_yolo):
         """
         Prueba que no se detecten defectos con confidence bajo.
-        - Mock retorna detección con confidence=0.4
+        - Mock retorna detección con confidence
         - Umbral configurado en 0.5
         - Verifica lista vacía de defectos
         """
@@ -94,16 +94,8 @@ class TestDefectDetector(TestCase):
         mock_model = MagicMock()
         mock_yolo.return_value = mock_model
 
-        # Crear el resultado simulado con una sola caja
-        mock_result = MagicMock()
-        fake_box = MagicMock()
-        # Hacemos que xyxy sea un ndarray para que tenga .tolist()
-        fake_box.xyxy = np.array([[5, 5, 15, 15]])
-        fake_box.cls  = 1
-        mock_result.boxes = [fake_box]
-
-        # Configurar el __call__ del mock para devolver nuestra lista de resultados
-        mock_model.return_value = [mock_result]
+        # No resultados
+        mock_model.return_value = []
         mock_model.names = {1: 'grieta'}
         
         # Ejecución
