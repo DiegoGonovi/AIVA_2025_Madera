@@ -65,9 +65,7 @@ class TestDefectDetector(TestCase):
         mock_result.boxes = [fake_box]
 
         # Configurar el __call__ del mock para devolver nuestra lista de resultados
-        mock_model.__call__.return_value = [mock_result]
-
-        mock_model.__call__.return_value = [mock_result]
+        mock_model.return_value = [mock_result]
         mock_model.names = {0: 'nudo'}
         
         # Ejecución
