@@ -29,7 +29,7 @@ class DefectDetector:
 
     def detect(self, image):
         self.image = image
-        results = self.model(source=image, conf=self.confidence, save=False, device=0)
+        results = self.model(source=image, conf=self.confidence, save=False, device='cpu')
 
         for result in results:
             for box in result.boxes:
