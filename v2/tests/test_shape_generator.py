@@ -1,5 +1,5 @@
 import numpy as np
-from src.mockup_sy import ShapeGenerator
+from src.mockup_sys import ShapeGenerator
 
 def test_shape_generation():
     # Mapa de ocupación vacío
