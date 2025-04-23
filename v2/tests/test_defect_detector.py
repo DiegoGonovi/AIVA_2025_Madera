@@ -107,7 +107,7 @@ class TestDefectDetector(TestCase):
         mock_model.names = {1: 'grieta'}
         
         # Ejecución
-        detector = DefectDetector('model.pt', 0.2)
+        detector = DefectDetector('model.pt', 0.05)
         defects = detector.detect(np.zeros((100, 100, 3)))
         
         # Verificación
