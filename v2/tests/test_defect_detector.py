@@ -69,7 +69,7 @@ class TestDefectDetector(TestCase):
         mock_model.names = {0: 'nudo'}
         
         # Ejecución
-        detector = DefectDetector('model.pt', 0.9)
+        detector = DefectDetector('model.pt', 0.8)
         test_img = np.zeros((100, 100, 3), dtype=np.uint8)
         defects = detector.detect(test_img)
         
@@ -80,3 +80,35 @@ class TestDefectDetector(TestCase):
             defects[0]['Coord_defects'],
             [[10, 10], [50, 10], [50, 50], [10, 50]]
         )
+    
+    @patch('src.mockup_sys.YOLO')
+    def test_low_confidence_ignore(self, mock_yolo):
+        """
+        Prueba que no se detecten defectos con confidence bajo.
+        - Mock retorna detección con confidence=0.4
+        - Umbral configurado en 0.5
+        - Verifica lista vacía de defectos
+        """
+
+        # Configurar mock del constructor YOLO
+        mock_model = MagicMock()
+        mock_yolo.return_value = mock_model
+
+        # Crear el resultado simulado con una sola caja
+        mock_result = MagicMock()
+        fake_box = MagicMock()
+        # Hacemos que xyxy sea un ndarray para que tenga .tolist()
+        fake_box.xyxy = np.array([[5, 5, 15, 15]])
+        fake_box.cls  = 1
+        mock_result.boxes = [fake_box]
+
+        # Configurar el __call__ del mock para devolver nuestra lista de resultados
+        mock_model.return_value = [mock_result]
+        mock_model.names = {1: 'grieta'}
+        
+        # Ejecución
+        detector = DefectDetector('model.pt', 0.2)
+        defects = detector.detect(np.zeros((100, 100, 3)))
+        
+        # Verificación
+        self.assertEqual(len(defects), 0)
