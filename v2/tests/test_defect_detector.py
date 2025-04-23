@@ -42,7 +42,7 @@ class TestDefectDetector(TestCase):
         self.assertEqual(len(defects), 1)
         self.assertEqual(defects[0]['Defecto'], 'nudo')
         self.assertEqual(detector.occupancy_map.shape, (100, 100))
-        
+
     @patch('src.mockup_sys.YOLO')
     def test_high_confidence_detection(self, mock_yolo):
         """
@@ -53,22 +53,24 @@ class TestDefectDetector(TestCase):
         """
 
         # Configurar mock del constructor YOLO
-        mock_model = MagicMock()
-        mock_yolo.return_value = mock_model
-        
-        # Simular un único resultado con una única caja
         mock_result = MagicMock()
-        # Creamos un "box" cuyo xyxy sea un ndarray (tiene tolist()), y cls un entero
         fake_box = MagicMock()
         fake_box.xyxy = np.array([[10, 10, 50, 50]])
         fake_box.cls  = 0
-        fake_box.conf = 0.8
         mock_result.boxes = [fake_box]
+
+        mock_model.__call__.return_value = [mock_result]
+        mock_model.names = {0: 'nudo'}
         
         # Ejecución
-        detector = DefectDetector('model.pt', 0.75)
-        defects = detector.detect(np.zeros((100, 100, 3)))
+        detector = DefectDetector('model.pt', 0.9)
+        test_img = np.zeros((100, 100, 3), dtype=np.uint8)
+        defects = detector.detect(test_img)
         
         # Verificación
         self.assertEqual(len(defects), 1)
-        self.assertEqual(defects[0]['Coord_defects'], [[10, 10], [50, 10], [50, 50], [10, 50]])
+        self.assertEqual(defects[0]['Defecto'], 'nudo')
+        self.assertEqual(
+            defects[0]['Coord_defects'],
+            [[10, 10], [50, 10], [50, 50], [10, 50]]
+        )
