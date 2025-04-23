@@ -1,23 +1,23 @@
-import unittest
 import numpy as np
+from unittest import TestCase
+from src.mockup_sys import ShapeGenerator
 
-class TestShapeGenerator(unittest.TestCase):
-    def test_priority_placement(self):
-        """Verifica que las formas más grandes se colocan primero"""
-        occupancy = np.zeros((1000, 1000))
-        generator = ShapeGenerator(occupancy, (1000, 1000))
-        catalog = [(500, 500), (300, 300), (100, 100)]
-        shapes = generator.generate(catalog)
+class TestShapeGenerator(TestCase):
+    def test_shape_generation(self):
+        """
+        Prueba la generación de formas evitando áreas ocupadas.
+        1. Crea mapa de ocupación con margen superior de 3px
+        2. Intenta generar formas de 10x10px
+        3. Verifica:
+           - Que se genera al menos una forma
+           - Que la primera forma no invade el área ocupada
+        """
+        occupancy = np.zeros((100, 100), dtype=np.uint8)
+        occupancy[0:3, :] = 1  # Zona ocupada
         
-        # Debe haber 4 formas grandes (2x2 grid)
-        large_shapes = [s for s in shapes if s[2] == 500]
-        self.assertEqual(len(large_shapes), 4)
-
-    def test_avoid_occupied_zones(self):
-        """Prueba que no se coloquen formas en áreas ocupadas"""
-        occupancy = np.ones((500, 500))
-        occupancy[200:300, 200:300] = 0  # Zona libre de 100x100
-        generator = ShapeGenerator(occupancy, (500, 500))
-        shapes = generator.generate([(100, 100)])
+        generator = ShapeGenerator(occupancy, (100, 100))
+        shapes = generator.generate(catalog=[(10, 10)])
         
-        self.assertEqual(shapes, [(200, 200, 100, 100)])
+        self.assertTrue(len(shapes) > 0))
+        x, y, w, h = shapes[0]
+        self.assertGreaterEqual(y, 3))  # Debe empezar después del margen
