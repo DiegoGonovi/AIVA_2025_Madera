@@ -4,7 +4,7 @@ from unittest.mock import patch, MagicMock
 from src.mockup_sys import DefectDetector
 
 class TestDefectDetector(TestCase):
-    @patch('ultralytics.YOLO', autospec=True)
+    @patch('src.mockup_sys.YOLO', autospec=True)
     def test_detect_defects(self, mock_yolo):
         """
         Prueba la detección de defectos con mock del modelo YOLO.
