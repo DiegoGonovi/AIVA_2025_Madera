@@ -60,6 +60,6 @@ class TestDefectShapeAnalyzer(TestCase):
         result = analyzer.process()
         
         # Verificación
-        self.assertIsInstance(result['Defecto'], list))
+        self.assertIsInstance(result['Defecto'], list)
         self.assertIsInstance(result['formas'][0]['Coord_shape'], list)
         self.assertEqual(len(result['formas'][0]['Coord_shape']), 4)
