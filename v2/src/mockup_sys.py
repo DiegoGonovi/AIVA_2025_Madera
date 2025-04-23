@@ -67,7 +67,7 @@ class DefectDetector:
         self.occupancy_map[0:margin, :] = 1
         # Bottom
         self.occupancy_map[height - margin:height, :] = 1
-        cv2.imshow('margen', self.occupancy_map*255)
+        #cv2.imshow('margen', self.occupancy_map*255)
 
 
 class ShapeGenerator:
