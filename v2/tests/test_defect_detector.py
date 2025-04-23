@@ -32,7 +32,7 @@ class TestDefectDetector(TestCase):
         defects = detector.detect(test_img)
         
         # Aserciones
-        self.assertEqual(len(defects), 1))
+        self.assertEqual(len(defects), 1)
         self.assertEqual(defects[0]['Defecto'], 'nudo'))
         self.assertEqual(detector.occupancy_map.shape, (100, 100))
 
@@ -56,7 +56,7 @@ class TestDefectDetector(TestCase):
         defects = detector.detect(np.zeros((100, 100, 3)))
         
         # Verificación
-        self.assertEqual(len(defects), 1))
+        self.assertEqual(len(defects), 1)
         self.assertEqual(defects[0]['Coord_defects'], [[10, 10], [50, 10], [50, 50], [10, 50]])
 
     @patch('ultralytics.YOLO')
@@ -77,4 +77,4 @@ class TestDefectDetector(TestCase):
         defects = detector.detect(np.zeros((100, 100, 3)))
         
         # Verificación
-        self.assertEqual(len(defects), 0))
+        self.assertEqual(len(defects), 0)

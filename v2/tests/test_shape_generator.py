@@ -18,6 +18,6 @@ class TestShapeGenerator(TestCase):
         generator = ShapeGenerator(occupancy, (100, 100))
         shapes = generator.generate(catalog=[(10, 10)])
         
-        self.assertTrue(len(shapes) > 0))
+        self.assertTrue(len(shapes) > 0)
         x, y, w, h = shapes[0]
-        self.assertGreaterEqual(y, 3))  # Debe empezar después del margen
+        self.assertGreaterEqual(y, 3)  # Debe empezar después del margen

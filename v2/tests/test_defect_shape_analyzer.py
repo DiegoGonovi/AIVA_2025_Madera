@@ -28,8 +28,8 @@ class TestDefectShapeAnalyzer(TestCase):
         result = analyzer.process()
         
         # Verificar resultados
-        self.assertIn('defectos', result))
-        self.assertIn('formas', result))
+        self.assertIn('defectos', result)
+        self.assertIn('formas', result)
         self.assertTrue(os.path.exists('Results/result_test.json'))
 
     def tearDown(self):
@@ -40,7 +40,7 @@ class TestDefectShapeAnalyzer(TestCase):
         if os.path.exists('Results'):
             for f in os.listdir('Results'):
                 os.remove(os.path.join('Results', f))
-            os.rmdir('Results'))
+            os.rmdir('Results')
 
     def test_output_structure(self, mock_yolo, mock_imread):
         """
@@ -61,5 +61,5 @@ class TestDefectShapeAnalyzer(TestCase):
         
         # Verificación
         self.assertIsInstance(result['Defecto'], list))
-        self.assertIsInstance(result['formas'][0]['Coord_shape'], list))
+        self.assertIsInstance(result['formas'][0]['Coord_shape'], list)
         self.assertEqual(len(result['formas'][0]['Coord_shape']), 4)
