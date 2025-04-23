@@ -1,13 +1,23 @@
 import cv2
 import numpy as np
-from src.mockup_sys import ImageProcessor
+import unittest
 
-def test_crop_black_borders():
-    # Crear imagen de prueba con bordes negros
-    test_img = np.zeros((100, 100, 3), dtype=np.uint8)
-    test_img[10:90, 10:90] = [255, 255, 255]  # Área central blanca
-    
-    cropped = ImageProcessor.crop_black_borders(test_img)
-    
-    assert cropped.shape == (80, 80, 3)
-    assert np.all(cropped == 255)
+class TestImageProcessor(unittest.TestCase):
+    def test_full_black_image(self):
+        """Prueba que imágenes completamente negras devuelvan tamaño 0x0"""
+        black_image = np.zeros((500, 500, 3), dtype=np.uint8)
+        cropped = ImageProcessor.crop_black_borders(black_image)
+        self.assertEqual(cropped.shape[:2], (0, 0))
+
+    def test_partial_black_borders(self):
+        """Verifica recorte correcto en imágenes con bordes desiguales"""
+        test_image = np.ones((300, 400, 3), dtype=np.uint8) * 255
+        test_image[50:250, 100:300] = 0  # Añade área central negra
+        cropped = ImageProcessor.crop_black_borders(test_image)
+        self.assertEqual(cropped.shape, (200, 200, 3))  # 250-50=200, 300-100=200
+
+    def test_no_black_borders(self):
+        """Asegura que imágenes sin bordes negros no se modifiquen"""
+        original = np.random.randint(0, 255, (300, 300, 3), dtype=np.uint8)
+        cropped = ImageProcessor.crop_black_borders(original)
+        np.testing.assert_array_equal(original, cropped)
