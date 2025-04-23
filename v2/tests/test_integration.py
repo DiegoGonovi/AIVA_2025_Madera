@@ -1,6 +1,7 @@
 import os
 import cv2
 import numpy as np
+import ultralytics
 from unittest import TestCase
 from unittest.mock import patch, MagicMock
 from src.mockup_sys import DefectShapeAnalyzer
@@ -18,7 +19,7 @@ class TestIntegration(TestCase):
         - Comprobación de llamadas a funciones críticas
         """
         # Mock setup
-        mock_imread.return_value = np.zeros((1024, 1024, 3))
+        mock_imread.return_value = np.zeros((1024, 1024, 3), dtype=np.uint8))
         mock_model = MagicMock()
         mock_model.return_value = [MagicMock(boxes=[])]
         mock_yolo.return_value = mock_model
