@@ -146,7 +146,7 @@ class DefectShapeAnalyzer:
             cv2.rectangle(self.image, (x1, y1), (x2, y2), (0, 0, 255), 2)
 
         cv2.imshow('Result', self.image)
-        cv2.waitKey(0)
+        cv2.waitKey(1)
         cv2.destroyAllWindows()
 
     def save_results(self, filename, folder="Results"):
@@ -155,11 +155,15 @@ class DefectShapeAnalyzer:
             os.makedirs(folder)
 
         # Ruta completa del archivo
-        filepath = os.path.join(folder, filename)
+        filepath = os.path.join(folder, f"{filename}.json")
+        filepath_img = os.path.join(folder, f"{filename}.png")
 
         # Guardar el archivo
         with open(filepath, 'w', encoding='utf-8') as f:
             json.dump(self.final_dict, f, indent=4, ensure_ascii=False)
+
+        # Guarda imagen
+        cv2.imwrite(filepath_img, self.image)
 
         print(f"Resultados guardados en: {filepath}")
 
@@ -176,4 +180,4 @@ if __name__ == "__main__":
         )
         result = analyzer.process()
         analyzer.visualize()
-        analyzer.save_results(filename=f'result_{name}.json')
+        analyzer.save_results(filename=f'result_{name}')
