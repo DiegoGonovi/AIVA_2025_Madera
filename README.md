@@ -20,6 +20,8 @@ AIVA_2025_Madera/
 |  |  ├─test_defect_shape_analyzer.py
 |  |  ├─test_shape_generator.py
 |  |  ├─test_advanced_cases.py
+|  ├─ images/
+|  |  ├─ ...
 |  ├─ requirements.txt # Bibliotecas necesarias
 ├─ .github/ # Github Actions automatizar los tests
 |  ├─ workflows/
@@ -54,11 +56,15 @@ AIVA_2025_Madera/
 ```
 git clone https://github.com/PaulaPenaGonzalez/AIVA_2025_Madera.git
 ```
-2. Instalar dependencias (correspondientes a la versión más reciente):
+2. Accede al repositorio descargado:
+```
+cd AIVA_2025_Madera
+```
+3. Instalar dependencias (correspondientes a la versión más reciente):
 ```
 pip install -r v2/requirements.txt
 ```
-3. Compilar e integrar con Java según las intrucciones en la documentación
+4. Compilar e integrar con Java según las intrucciones en la documentación
 
 ## Uso
 Ejecutar la detección sobre una imagen de prueba:
