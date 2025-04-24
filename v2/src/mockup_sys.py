@@ -169,13 +169,13 @@ class DefectShapeAnalyzer:
 
 
 if __name__ == "__main__":
-    root_path = '../datasets/newmodel/test/images/'
+    root_path = 'v2/images/'
     lst_root = os.listdir(root_path)
     for file in lst_root:
         name = file.split('.')[0]
         analyzer = DefectShapeAnalyzer(
             image_path=os.path.join(root_path, file),
-            model_path='../YOLO_train2/weights/best.pt',
+            model_path='v2/model/WoodenModel.pt',
             confidence=0.1
         )
         result = analyzer.process()
