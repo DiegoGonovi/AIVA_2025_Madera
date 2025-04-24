@@ -22,7 +22,7 @@ AIVA_2025_Madera/
 |  ├─ requirements.txt
 ├─ .github/
 |  ├─ workflows/
-  |  ├─ python-test.yml
+|  |  ├─ python-test.yml
 ```
 
 ## Características
