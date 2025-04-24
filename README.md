@@ -20,6 +20,8 @@ AIVA_2025_Madera/
 |  |  ├─test_defect_shape_analyzer.py
 |  |  ├─test_shape_generator.py
 |  |  ├─test_advanced_cases.py
+|  ├─ model/
+|  |  ├─ WoodenModel.pt  # Pesos del modelo entrenado
 |  ├─ images/
 |  |  ├─ ...
 |  ├─ requirements.txt # Bibliotecas necesarias
@@ -67,10 +69,13 @@ pip install -r v2/requirements.txt
 4. Compilar e integrar con Java según las intrucciones en la documentación
 
 ## Uso
-Ejecutar la detección sobre una imagen de prueba:
+- Introducir en la carpeta ```v2/images ``` las imágenes que se quiran analizar. 
+- Ejecutar la detección sobre las imágenes adjuntadas:
 ```
-python mockup_sys.py -- image path_a_imagen
+python v2/src/mockup_sys.py 
 ```
+- Se creará una carpeta en el repositorio con el nombre de ```Results```. 
+Para cada imagen, se almacenarán en este directorio dos archivos: un archivo ```.json``` que registra las coordenadas tanto de los defectos detectados como de las formas propuestas, y un archivo ```.png``` que ilustra de manera visual los resultados del análisis realizado.
 
 ## Contribución
 Si deseas contribuir, por favor abre un issue o realiza un pull request con mejoras al código.
