@@ -7,11 +7,12 @@ Este proyecto implementa un sistema de visión artificial para la detección de 
 ## 📂 Estructura del Repositorio
 ```
 AIVA_2025_Madera/
-├─ v1/
-├─ v2/
+├─ v1/  # Primera versión del proyecto
+|  ├─ ...
+├─ v2/ # Segunda versión del proyecto
 |  ├─ src/
 |  |  ├─ __init__.py
-|  |  ├─ mockup_sys.py
+|  |  ├─ mockup_sys.py # Algoritmo v2
 |  ├─ tests/
 |  |  ├─ __init__.py
 |  |  ├─ test_image_processor.py
@@ -19,8 +20,8 @@ AIVA_2025_Madera/
 |  |  ├─test_defect_shape_analyzer.py
 |  |  ├─test_shape_generator.py
 |  |  ├─test_advanced_cases.py
-|  ├─ requirements.txt
-├─ .github/
+|  ├─ requirements.txt # Bibliotecas necesarias
+├─ .github/ # Github Actions automatizar los tests
 |  ├─ workflows/
 |  |  ├─ python-test.yml
 ```
@@ -41,7 +42,7 @@ AIVA_2025_Madera/
 
 - Java (versión mínima requerida según integración).
 
-- Biblioteca de visión artificial (OpenCV o similar).
+- Biblioteca de visión artificial (OpenCV).
   
 - Biblioteca ultralytics junto descarga del modelo entrenado. 
 
@@ -49,13 +50,13 @@ AIVA_2025_Madera/
 
 ## Instalación
 
-1. Clonar el repositorio:
+1. Descargar el repositorio:
 ```
 git clone https://github.com/PaulaPenaGonzalez/AIVA_2025_Madera.git
 ```
 2. Instalar dependencias (correspondientes a la versión más reciente):
 ```
-pip install -r requirements.txt'
+pip install -r v2/requirements.txt
 ```
 3. Compilar e integrar con Java según las intrucciones en la documentación
 
