@@ -30,7 +30,7 @@ AIVA_2025_Madera/
 |  |  ├─ python-test.yml
 ```
 
-## Características
+## Características 🔧
 
 - Detección y etiquetado de nudos y grietas en tablas de madera.
 
@@ -42,7 +42,7 @@ AIVA_2025_Madera/
 
 - Ejecutable en un portátil estándar.
 
-## Requisitos
+## Requisitos 📋
 
 - Java (versión mínima requerida según integración).
 
@@ -52,7 +52,7 @@ AIVA_2025_Madera/
 
 - Sistema operativo Windows/Linux/macOS.
 
-## Instalación
+## Instalación 🖥️
 
 1. Descargar el repositorio:
 ```
@@ -68,19 +68,19 @@ pip install -r v2/requirements.txt
 ```
 4. Compilar e integrar con Java según las intrucciones en la documentación
 
-## Uso
-- Introducir en la carpeta ```v2/images ``` las imágenes que se quiran analizar. 
+## Uso 📸
+- Introducir en la carpeta ```v2/images/ ``` las imágenes que se quiran analizar. 
 - Ejecutar la detección sobre las imágenes adjuntadas:
 ```
 python v2/src/mockup_sys.py 
 ```
-- Se creará una carpeta en el repositorio con el nombre de ```Results```. 
+- Se creará una carpeta en el repositorio con el nombre de ```Results/```. 
 Para cada imagen, se almacenarán en este directorio dos archivos: un archivo ```.json``` que registra las coordenadas tanto de los defectos detectados como de las formas propuestas, y un archivo ```.png``` que ilustra de manera visual los resultados del análisis realizado.
 
 ## Contribución
 Si deseas contribuir, por favor abre un issue o realiza un pull request con mejoras al código.
 
-## Licencia
+## Licencia 🤖
 
 © 2025 **VisionDevelopers S.L**. Todos los derechos reservados.  
 
