@@ -77,6 +77,11 @@ python v2/src/mockup_sys.py
 - Se creará una carpeta en el repositorio con el nombre de ```Results/```. 
 Para cada imagen, se almacenarán en este directorio dos archivos: un archivo ```.json``` que registra las coordenadas tanto de los defectos detectados como de las formas propuestas, y un archivo ```.png``` que ilustra de manera visual los resultados del análisis realizado.
 
+## Ejecución de los Tests
+Se ha implementado un flujo de trabajo en GitHub Actions que ejecuta automáticamente los tests correspondientes con cada commit realizado. Este sistema no solo verifica el código, sino que también genera un reporte detallado indicando cuáles pruebas han pasado exitosamente y cuáles han fallado. 
+Los tests se ejecutan específicamente sobre el prototipo de la versión 2 del proyecto, cuyo código fuente se encuentra alojado en el directorio v2/src/...
+
+
 ## Contribución
 Si deseas contribuir, por favor abre un issue o realiza un pull request con mejoras al código.
 
