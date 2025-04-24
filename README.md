@@ -9,7 +9,7 @@ Este proyecto implementa un sistema de visión artificial para la detección de 
 AIVA_2025_Madera/
 ├─ v1/  # Primera versión del proyecto
 |  ├─ ...
-├─ v2/ # Segunda versión del proyecto
+├─ `v2/` # Segunda versión del proyecto
 |  ├─ src/
 |  |  ├─ __init__.py
 |  |  ├─ mockup_sys.py # Algoritmo v2
@@ -48,7 +48,7 @@ AIVA_2025_Madera/
 
 - Biblioteca de visión artificial (OpenCV).
   
-- Biblioteca ultralytics junto descarga del modelo entrenado. 
+- Biblioteca ultralytics y modelo entrenado (para realizar inferencias).
 
 - Sistema operativo Windows/Linux/macOS.
 
@@ -66,10 +66,10 @@ cd AIVA_2025_Madera
 ```
 pip install -r v2/requirements.txt
 ```
-4. Compilar e integrar con Java según las intrucciones en la documentación
+4. Compilar e integrar con Java según las instrucciones en la documentación
 
 ## Uso 📸
-- Introducir en la carpeta ```v2/images/ ``` las imágenes que se quiran analizar. 
+- Introducir en la carpeta ```v2/images/ ``` las imágenes que se quieran analizar. 
 - Ejecutar la detección sobre las imágenes adjuntadas:
 ```
 python v2/src/mockup_sys.py 
@@ -77,7 +77,7 @@ python v2/src/mockup_sys.py
 - Se creará una carpeta en el repositorio con el nombre de ```Results/```. 
 Para cada imagen, se almacenarán en este directorio dos archivos: un archivo ```.json``` que registra las coordenadas tanto de los defectos detectados como de las formas propuestas, y un archivo ```.png``` que ilustra de manera visual los resultados del análisis realizado.
 
-## Ejecución de los Tests
+## Ejecución de los Tests 🎯✅
 Se ha implementado un flujo de trabajo en GitHub Actions que ejecuta automáticamente los tests correspondientes con cada commit realizado. Este sistema no solo verifica el código, sino que también genera un reporte detallado indicando cuáles pruebas han pasado exitosamente y cuáles han fallado. 
 Los tests se ejecutan específicamente sobre el prototipo de la versión 2 del proyecto, cuyo código fuente se encuentra alojado en el directorio v2/src/...
 
