@@ -81,6 +81,7 @@ class TestDefectDetector(TestCase):
             [[10, 10], [50, 10], [50, 50], [10, 50]]
         )
     
+    
     @patch('src.mockup_sys.YOLO')
     def test_low_confidence_ignore(self, mock_yolo):
         """
