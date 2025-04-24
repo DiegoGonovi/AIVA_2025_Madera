@@ -9,7 +9,7 @@ Este proyecto implementa un sistema de visión artificial para la detección de 
 AIVA_2025_Madera/
 ├─ v1/  # Primera versión del proyecto
 |  ├─ ...
-├─ `v2/` # Segunda versión del proyecto
+├─ v2/ # Segunda versión del proyecto
 |  ├─ src/
 |  |  ├─ __init__.py
 |  |  ├─ mockup_sys.py # Algoritmo v2
