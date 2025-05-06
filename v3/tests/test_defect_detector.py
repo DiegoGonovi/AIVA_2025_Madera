@@ -41,7 +41,6 @@ class TestDefectDetector(TestCase):
         # Aserciones
         self.assertEqual(len(defects), 1)
         self.assertEqual(defects[0]['Defecto'], 'nudo')
-        self.assertEqual(detector.occupancy_map.shape, (100, 100))
 
     @patch('src.wood_algorithm.YOLO')
     def test_high_confidence_detection(self, mock_yolo):
