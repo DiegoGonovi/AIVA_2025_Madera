@@ -1,7 +1,7 @@
 import numpy as np
 from unittest import TestCase
 from unittest.mock import patch, MagicMock
-from src.mockup_sys import DefectDetector
+from src.wood_algorithm import DefectDetector
 
 class TestDefectDetector(TestCase):
     @patch('src.mockup_sys.YOLO')

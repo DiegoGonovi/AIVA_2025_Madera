@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 from unittest import TestCase
-from src.mockup_sys import ImageProcessor
+from src.wood_algorithm import ImageProcessor
 
 class TestImageProcessor(TestCase):
     def test_crop_black_borders(self):

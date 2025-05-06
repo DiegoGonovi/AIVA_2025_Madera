@@ -5,7 +5,7 @@ import numpy as np
 import cv2
 from unittest import TestCase
 from unittest.mock import patch, MagicMock
-from src.mockup_sys import DefectShapeAnalyzer
+from src.wood_algorithm import DefectShapeAnalyzer
 
 class TestDefectShapeAnalyzer(TestCase):
     OUTPUT_DIR = "Results"

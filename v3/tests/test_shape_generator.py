@@ -1,6 +1,6 @@
 import numpy as np
 from unittest import TestCase
-from src.mockup_sys import ShapeGenerator
+from src.wood_algorithm import ShapeGenerator
 
 class TestShapeGenerator(TestCase):
     def test_shape_generation(self):

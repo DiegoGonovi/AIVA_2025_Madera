@@ -1,6 +1,6 @@
 import numpy as np
 from unittest import TestCase
-from src.mockup_sys import ImageProcessor, ShapeGenerator
+from src.wood_algorithm import ImageProcessor, ShapeGenerator
 
 class TestAdvancedCases(TestCase):
     
