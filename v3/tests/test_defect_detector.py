@@ -4,7 +4,7 @@ from unittest.mock import patch, MagicMock
 from src.wood_algorithm import DefectDetector
 
 class TestDefectDetector(TestCase):
-    @patch('src.mockup_sys.YOLO')
+    @patch('src.wood_algorithm.YOLO')
     def test_detect_defects(self, mock_yolo):
         """
         Prueba la detección de defectos con mock del modelo YOLO.
@@ -43,7 +43,7 @@ class TestDefectDetector(TestCase):
         self.assertEqual(defects[0]['Defecto'], 'nudo')
         self.assertEqual(detector.occupancy_map.shape, (100, 100))
 
-    @patch('src.mockup_sys.YOLO')
+    @patch('src.wood_algorithm.YOLO')
     def test_high_confidence_detection(self, mock_yolo):
         """
         Prueba detección con alto umbral de confianza.
@@ -82,7 +82,7 @@ class TestDefectDetector(TestCase):
         )
     
     
-    @patch('src.mockup_sys.YOLO')
+    @patch('src.wood_algorithm.YOLO')
     def test_low_confidence_ignore(self, mock_yolo):
         """
         Prueba que no se detecten defectos con confidence bajo.

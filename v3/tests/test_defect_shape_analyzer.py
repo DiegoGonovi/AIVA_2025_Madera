@@ -15,7 +15,7 @@ class TestDefectShapeAnalyzer(TestCase):
         shutil.rmtree(self.OUTPUT_DIR, ignore_errors=True)
 
     @patch('cv2.imread')
-    @patch('src.mockup_sys.YOLO')
+    @patch('src.wood_algorithm.YOLO')
     def test_full_process(self, mock_yolo, mock_imread):
         """
         Flujo completo:
