@@ -42,7 +42,7 @@ class DefectDetector:
                     "Defecto": class_name,
                     "Coord_defects": [[x1, y1], [x2, y1], [x2, y2], [x1, y2]]
                 })
-                cv2.rectangle(self.image, (x1, y1), (x2, y2), (0, 255, 0), 2)
+                cv2.rectangle(self.image, (x1, y1), (x2, y2), (0, 0, 255), 2)
 
         return self.defects
 
@@ -76,7 +76,7 @@ class ShapeGenerator:
                     if np.sum(self.occupancy_map[y_start:y_end, x_start:x_end]) == 0:
                         self.shapes.append((x, y, shape_w, shape_h))
                         self.occupancy_map[y:y + shape_h, x:x + shape_w] = 1
-                        break
+
 
         return self.shapes
 
@@ -213,6 +213,10 @@ class DefectShapeAnalyzer:
 
     def detect_cracks_by_intensity(self, image, min_area=200, filter_by_contrast=True, contrast_margin=5):
         defects = []
+        border_pct = 0.1
+        height_image, width_image = image.shape[:2]
+
+        border_h = int(height_image * border_pct)
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
         thresh = cv2.adaptiveThreshold(
@@ -231,6 +235,10 @@ class DefectShapeAnalyzer:
                 continue
 
             x, y, w, h = cv2.boundingRect(cnt)
+            center_y = y + h / 2
+            # Sólo dentro de top-10% o bottom-10%
+            if not (center_y < border_h or center_y > (height_image - border_h)):
+                continue
             aspect_ratio = float(w) / h if h != 0 else 0
 
             if aspect_ratio < 0.2 or aspect_ratio > 6.0:
@@ -279,27 +287,23 @@ class DefectShapeAnalyzer:
 
             if tipo == "triángulo":
                 pts = np.array(shape['Coord_shape'], np.int32)
-                cv2.polylines(self.image, [pts], isClosed=True, color=(255, 255, 0), thickness=2)
+                cv2.polylines(self.image, [pts], isClosed=True, color=(0, 255, 0), thickness=2)
 
             elif tipo == "círculo":
                 centro = tuple(shape['centro'])
                 radio = shape['radio']
-                cv2.circle(self.image, centro, radio, (0, 255, 255), 2)
+                cv2.circle(self.image, centro, radio, (0, 255, 0), 2)
 
             elif tipo in ["cuadrado", "rectángulo"]:
                 coords = shape['Coord_shape']
                 x1, y1 = coords[0]
                 x2, y2 = coords[2]
-                color = (0, 0, 255) if tipo == "cuadrado" else (0, 165, 255)
+                color = (0, 255, 0) if tipo == "cuadrado" else (0, 255, 0)
                 cv2.rectangle(self.image, (x1, y1), (x2, y2), color, 2)
 
         if show_plot:
             cv2.imshow('Resulting generated figures:', self.image)
-            key = cv2.waitKey(0) & 0xFF
-            if key == 27: # Éscape
-                cv2.destroyAllWindows()
-                print(f"Error: Salida forzada")
-                sys.exit(0)
+            cv2.waitKey(0) & 0xFF
             cv2.destroyAllWindows()
 
     def save_results(self, filename, folder="Results"):
@@ -352,11 +356,13 @@ if __name__ == "__main__":
         analyzer = DefectShapeAnalyzer(
             image_path=img_file,
             model_path=model_path,
-            confidence=0.3
+            confidence=0.2
         )
         result = analyzer.process()
         analyzer.visualize(show_images)
 
         # Guardar con un nombre único
         analyzer.save_results(filename=f'result_{name}', folder=output_path)
+
+
 
