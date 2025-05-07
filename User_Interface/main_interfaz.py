@@ -66,7 +66,7 @@ class Worker(QThread):
                 analyzer = DefectShapeAnalyzer(
                     image_path=img_file,
                     model_path=MODEL_FILE,
-                    confidence=0.3
+                    confidence=0.2
                 )
                 analyzer.process()
                 analyzer.visualize(show_plot=self.show_images)
