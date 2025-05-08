@@ -71,7 +71,7 @@ pip install -r v3/requirements.txt
 4. Compilar e integrar con Java según las instrucciones en la documentación
 
 ## Uso 📸
-- Ejecute el siguiente comando en el terminal, ajustando las rutas según corresponda. 
+- Ejecute el siguiente comando en el terminal (se recomienda hacerlo desde un IDE con Python operativo, como PyCharm), ajustando las rutas según corresponda. 
 ```
 python v3/src/wood_algorithm.py --image "..." --model "..." --output "..." --show
 ```
