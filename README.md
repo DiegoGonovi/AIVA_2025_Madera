@@ -97,6 +97,10 @@ Para cada imagen, se almacenarán en este directorio dos archivos: un archivo ``
 Se ha implementado un flujo de trabajo en GitHub Actions que ejecuta automáticamente los tests correspondientes con cada commit realizado. Este sistema no solo verifica el código, sino que también genera un reporte detallado indicando cuáles pruebas han pasado exitosamente y cuáles han fallado. 
 Los tests se ejecutan específicamente sobre el prototipo de la versión 3 del proyecto, cuyo código fuente se encuentra alojado en el directorio v3/src/...
 
+## Demo 📸
+Se adjunta una demostración en vídeo del proyecto, ejecutado a partir del archivo .exe disponible en la sección Releases.
+
+https://github.com/user-attachments/assets/ae5f21b0-b6fc-4c67-8908-806f7baf12e3
 
 ## Contribución
 Si deseas contribuir, por favor abre un issue o realiza un pull request con mejoras al código.
